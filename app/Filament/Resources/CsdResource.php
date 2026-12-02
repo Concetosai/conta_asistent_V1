@@ -31,7 +31,10 @@ final class CsdResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-shield-check';
 
     #[Override]
-    protected static string|UnitEnum|null $navigationGroup = 'Configuración';
+    protected static string|UnitEnum|null $navigationGroup = 'Settings Empresarial';
+
+    #[Override]
+    protected static bool $shouldRegisterNavigation = false;
 
     #[Override]
     protected static ?string $modelLabel = 'Certificado de sello digital';

@@ -20,6 +20,7 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Override;
+use UnitEnum;
 
 final class EmisorSettings extends Page implements HasForms
 {
@@ -34,13 +35,17 @@ final class EmisorSettings extends Page implements HasForms
     #[Override]
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office';
 
-    // Top-level nav item — NOT nested under a group (per locked decision)
+    #[Override]
+    protected static string|UnitEnum|null $navigationGroup = 'Settings Empresarial';
 
     #[Override]
-    protected static ?string $navigationLabel = 'Emisor';
+    protected static bool $shouldRegisterNavigation = false;
 
     #[Override]
-    protected static ?string $title = 'Configuración del emisor';
+    protected static ?string $navigationLabel = 'Empresa';
+
+    #[Override]
+    protected static ?string $title = 'Empresa';
 
     public function mount(): void
     {

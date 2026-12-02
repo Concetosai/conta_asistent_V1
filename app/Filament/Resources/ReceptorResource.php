@@ -38,13 +38,16 @@ final class ReceptorResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-users';
 
     #[Override]
-    protected static string|UnitEnum|null $navigationGroup = 'Entidades';
+    protected static string|UnitEnum|null $navigationGroup = 'Operaciones';
 
     #[Override]
-    protected static ?string $modelLabel = 'Receptor';
+    protected static ?string $navigationLabel = 'Clientes / Receptores';
 
     #[Override]
-    protected static ?string $pluralModelLabel = 'Receptores';
+    protected static ?int $navigationSort = 3;
+
+    #[Override]
+protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Schema $schema): Schema
     {

@@ -1,0 +1,97 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+@source '../../../../resources/views/components/**/*';
+
+@theme {
+    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.fi-body {
+    background-color: #f3f6fa;
+}
+
+.dark .fi-body {
+    background-color: #0b1220;
+}
+
+.fi-sidebar {
+    background-color: #17365d;
+}
+
+.dark .fi-sidebar {
+    background-color: #0f253f;
+}
+
+.fi-sidebar .fi-sidebar-header {
+    background-color: transparent;
+}
+
+.fi-sidebar .fi-logo {
+    filter: brightness(0) invert(1);
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-group-label {
+    color: rgb(255 255 255 / 0.52);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-group-btn .fi-icon {
+    color: rgb(255 255 255 / 0.52);
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item-label {
+    color: rgb(255 255 255 / 0.78);
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item-btn > .fi-icon {
+    color: rgb(255 255 255 / 0.52);
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item-btn:focus-visible {
+    background-color: rgb(255 255 255 / 0.08);
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: rgb(22 166 161 / 0.18);
+}
+
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-nav .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+    color: #ffffff;
+}
+
+.fi-sidebar .fi-sidebar-footer {
+    border-color: rgb(255 255 255 / 0.1);
+}
+
+.fi-topbar {
+    border-bottom: 1px solid rgb(23 54 93 / 0.08);
+    box-shadow: 0 1px 2px rgb(23 54 93 / 0.04);
+}
+
+.fi-topbar .fi-logo {
+    height: 2.25rem;
+}
+
+.portal-kicker {
+    color: #16a6a1;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.portal-settings-card {
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.portal-settings-card:hover {
+    transform: translateY(-2px);
+    border-color: rgb(22 166 161 / 0.5);
+    box-shadow: 0 14px 30px -18px rgb(23 54 93 / 0.45);
+}

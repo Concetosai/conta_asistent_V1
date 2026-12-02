@@ -26,6 +26,9 @@ final class CustomUnitResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
     #[Override]
+    protected static bool $shouldRegisterNavigation = false;
+
+    #[Override]
     protected static ?string $modelLabel = 'Unidad de aduana';
 
     #[Override]

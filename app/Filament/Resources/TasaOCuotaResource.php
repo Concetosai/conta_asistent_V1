@@ -27,6 +27,9 @@ final class TasaOCuotaResource extends Resource
     protected static string|UnitEnum|null $navigationGroup = 'Catálogos SAT';
 
     #[Override]
+    protected static bool $shouldRegisterNavigation = false;
+
+    #[Override]
     protected static ?string $modelLabel = 'Tasa o cuota';
 
     #[Override]

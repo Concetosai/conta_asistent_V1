@@ -51,13 +51,16 @@ final class ProductoResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 
     #[Override]
-    protected static string|UnitEnum|null $navigationGroup = 'Entidades';
+    protected static string|UnitEnum|null $navigationGroup = 'Operaciones';
 
     #[Override]
-    protected static ?string $modelLabel = 'Producto / servicio';
+    protected static ?string $navigationLabel = 'Productos / Servicios';
 
     #[Override]
-    protected static ?string $pluralModelLabel = 'Productos / servicios';
+    protected static ?int $navigationSort = 4;
+
+    #[Override]
+protected static bool $shouldRegisterNavigation = false;
 
     public static function form(Schema $schema): Schema
     {

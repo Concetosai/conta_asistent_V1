@@ -32,7 +32,10 @@ final class InvoiceSerieResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-hashtag';
 
     #[Override]
-    protected static string|UnitEnum|null $navigationGroup = 'Facturación';
+    protected static string|UnitEnum|null $navigationGroup = 'Settings Empresarial';
+
+    #[Override]
+    protected static bool $shouldRegisterNavigation = false;
 
     #[Override]
     protected static ?string $modelLabel = 'Serie';

@@ -50,13 +50,33 @@ final class CfdiResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
     #[Override]
-    protected static string|UnitEnum|null $navigationGroup = 'Facturación';
+    protected static string|UnitEnum|null $navigationGroup = 'Operaciones';
+
+    #[Override]
+    protected static ?string $navigationLabel = 'CFDI emitidos';
+
+    #[Override]
+    protected static ?int $navigationSort = 2;
 
     #[Override]
     protected static ?string $modelLabel = 'CFDI';
 
     #[Override]
     protected static ?string $pluralModelLabel = 'CFDIs';
+
+    #[Override]
+    public static function getNavigationBadge(): ?string
+    {
+        $count = Cfdi::query()->wherePending()->count();
+
+        return $count > 0 ? (string) $count : null;
+    }
+
+    #[Override]
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'warning';
+    }
 
     public static function form(Schema $schema): Schema
     {
