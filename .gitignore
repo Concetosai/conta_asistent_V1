@@ -1,32 +1,40 @@
-*.log
-*.bak
-.DS_Store
+# Dependencies
+node_modules/
+
+# Environment
 .env
-.env.*
-!.env.example
-.phpactor.json
-.phpunit.result.cache
-/.claude/worktrees
-/.fleet
-/.fr-*
-/.idea
-/.nova
-/.phpunit.cache
-/.vercel
-/.vscode
-/.zed
-/auth.json
-/composer-local.json
-/composer-local.lock
-/node_modules
-/public/build
-/public/hot
-/public/storage
-/repomix-output.xml
-/sat_file
-/storage/*.key
-/storage/pail
-/vendor
-Homestead.json
-Homestead.yaml
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+public/build/
+
+# Prisma
+prisma/*.db
+prisma/migrations/dev.db
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# OS
+.DS_Store
 Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+coverage/
+
+# Misc
+*.bak
+repomix-output.xml
+
+/generated/prisma

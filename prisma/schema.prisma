@@ -1,0 +1,266 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                  String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String         @unique @db.VarChar(255)
+  password            String?        @db.VarChar(255)
+  name                String         @db.VarChar(255)
+  role                String?        @default("viewer") @db.VarChar(50)
+  status              String?        @default("active") @db.VarChar(50)
+  must_reset_password Boolean?       @default(true)
+  organization_id     String?        @db.Uuid
+  firm_id             String?        @db.Uuid
+  enterprise_id       String?        @db.Uuid
+  createdAt           DateTime?      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime?      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  memberships         memberships[]
+  enterprises         enterprises?   @relation(fields: [enterprise_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  firms               firms?         @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  organizations       organizations? @relation(fields: [organization_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("users")
+}
+
+model cfdi_conceptos {
+  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  cfdi_id          String     @db.Uuid
+  producto_id      String?    @db.Uuid
+  clave_prod_serv  String?    @db.VarChar(20)
+  clave_unidad     String?    @db.VarChar(10)
+  descripcion      String
+  cantidad         Decimal    @db.Decimal(18, 6)
+  valor_unitario   Decimal    @db.Decimal(18, 6)
+  importe          Decimal    @db.Decimal(18, 2)
+  descuento        Decimal?   @default(0) @db.Decimal(18, 2)
+  objeto_imp_clave String?    @db.VarChar(5)
+  orden            Int?       @default(0)
+  created_at       DateTime?  @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime?  @default(now()) @db.Timestamptz(6)
+  cfdis            cfdis      @relation(fields: [cfdi_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  productos        productos? @relation(fields: [producto_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model cfdis {
+  id                     String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  uuid                   String           @unique @db.VarChar(36)
+  version                String?          @default("4.0") @db.VarChar(10)
+  serie_id               String?          @db.Uuid
+  emisor_id              String           @db.Uuid
+  receptor_id            String           @db.Uuid
+  tipo_comprobante_clave String?          @db.VarChar(5)
+  folio                  Int?
+  fecha                  DateTime         @db.Timestamptz(6)
+  forma_pago_clave       String?          @db.VarChar(10)
+  metodo_pago_clave      String?          @db.VarChar(10)
+  moneda_clave           String?          @default("MXN") @db.VarChar(3)
+  lugar_expedicion       String?          @db.VarChar(5)
+  uso_cfdi_clave         String?          @db.VarChar(10)
+  subtotal               Decimal          @default(0) @db.Decimal(18, 2)
+  total                  Decimal          @default(0) @db.Decimal(18, 2)
+  status                 String?          @default("draft") @db.VarChar(50)
+  idempotency_hash       String           @unique @db.VarChar(64)
+  created_at             DateTime?        @default(now()) @db.Timestamptz(6)
+  updated_at             DateTime?        @default(now()) @db.Timestamptz(6)
+  cfdi_conceptos         cfdi_conceptos[]
+  emisores               emisores         @relation(fields: [emisor_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  receptores             receptores       @relation(fields: [receptor_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoice_series         invoice_series?  @relation(fields: [serie_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model claves_prod_serv {
+  clave       String  @id @db.VarChar(20)
+  descripcion String?
+}
+
+model claves_unidad {
+  clave       String  @id @db.VarChar(10)
+  nombre      String? @db.VarChar(100)
+  descripcion String?
+}
+
+model emisores {
+  id                   String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  rfc                  String       @unique @db.VarChar(13)
+  razon_social         String       @db.VarChar(255)
+  nombre_comercial     String?      @db.VarChar(255)
+  domicilio_fiscal_cp  String?      @db.VarChar(5)
+  regimen_fiscal_clave String?      @db.VarChar(10)
+  uso_cfdi_clave       String?      @db.VarChar(10)
+  status               String?      @default("active") @db.VarChar(50)
+  firm_id              String?      @db.Uuid
+  enterprise_id        String?      @db.Uuid
+  no_certificado_sat   String?      @db.VarChar(20)
+  cert_fingerprint     String?
+  created_at           DateTime?    @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime?    @default(now()) @db.Timestamptz(6)
+  cfdis                cfdis[]
+  enterprises          enterprises? @relation(fields: [enterprise_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  firms                firms?       @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model enterprises {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  legal_name     String           @db.VarChar(255)
+  email          String?          @db.VarChar(255)
+  firm_id        String?          @db.Uuid
+  status         String?          @default("active") @db.VarChar(50)
+  created_at     DateTime?        @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime?        @default(now()) @db.Timestamptz(6)
+  emisores       emisores[]
+  firms          firms?           @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoice_series invoice_series[]
+  memberships    memberships[]
+  productos      productos[]
+  receptores     receptores[]
+  users          User[]
+}
+
+model firms {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  legal_name      String           @db.VarChar(255)
+  email           String?          @db.VarChar(255)
+  organization_id String?          @db.Uuid
+  admin_user_id   String?          @db.Uuid
+  status          String?          @default("active") @db.VarChar(50)
+  created_at      DateTime?        @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime?        @default(now()) @db.Timestamptz(6)
+  emisores        emisores[]
+  enterprises     enterprises[]
+  organizations   organizations?   @relation(fields: [organization_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  invoice_series  invoice_series[]
+  memberships     memberships[]
+  productos       productos[]
+  receptores      receptores[]
+  users           User[]
+}
+
+model formas_pago {
+  clave       String @id @db.VarChar(10)
+  descripcion String
+}
+
+model impuestos {
+  clave       String  @id @db.VarChar(5)
+  descripcion String
+  tipo        String? @db.VarChar(20)
+}
+
+model invoice_series {
+  id              String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  codigo          String       @unique @db.VarChar(25)
+  siguiente_folio Int?         @default(1)
+  activo          Boolean?     @default(true)
+  firm_id         String?      @db.Uuid
+  enterprise_id   String?      @db.Uuid
+  created_at      DateTime?    @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime?    @default(now()) @db.Timestamptz(6)
+  cfdis           cfdis[]
+  enterprises     enterprises? @relation(fields: [enterprise_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  firms           firms?       @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model memberships {
+  id              String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id         String?        @db.Uuid
+  organization_id String?        @db.Uuid
+  firm_id         String?        @db.Uuid
+  enterprise_id   String?        @db.Uuid
+  role            String         @db.VarChar(50)
+  status          String?        @default("active") @db.VarChar(50)
+  created_at      DateTime?      @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime?      @default(now()) @db.Timestamptz(6)
+  enterprises     enterprises?   @relation(fields: [enterprise_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  firms           firms?         @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  organizations   organizations? @relation(fields: [organization_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users           User?          @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model metodos_pago {
+  clave       String @id @db.VarChar(10)
+  descripcion String
+}
+
+model objetos_imp {
+  clave       String @id @db.VarChar(5)
+  descripcion String
+}
+
+model organizations {
+  id          String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String        @db.VarChar(255)
+  org_type    String?       @default("firm") @db.VarChar(50)
+  status      String?       @default("active") @db.VarChar(50)
+  plan        String?       @default("basic") @db.VarChar(50)
+  created_at  DateTime?     @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime?     @default(now()) @db.Timestamptz(6)
+  firms       firms[]
+  memberships memberships[]
+  users       User[]
+}
+
+model productos {
+  id               String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nombre           String           @db.VarChar(255)
+  descripcion      String?
+  clave_prod_serv  String?          @db.VarChar(20)
+  clave_unidad     String?          @db.VarChar(10)
+  objeto_imp_clave String?          @db.VarChar(5)
+  precio_unitario  Decimal?         @db.Decimal(18, 6)
+  status           String?          @default("active") @db.VarChar(50)
+  firm_id          String?          @db.Uuid
+  enterprise_id    String?          @db.Uuid
+  created_at       DateTime?        @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime?        @default(now()) @db.Timestamptz(6)
+  cfdi_conceptos   cfdi_conceptos[]
+  enterprises      enterprises?     @relation(fields: [enterprise_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  firms            firms?           @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model receptores {
+  id                  String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  rfc                 String       @unique @db.VarChar(13)
+  nombre_fiscal       String       @db.VarChar(255)
+  domicilio_fiscal_cp String?      @db.VarChar(5)
+  uso_cfdi_clave      String?      @db.VarChar(10)
+  status              String?      @default("active") @db.VarChar(50)
+  firm_id             String?      @db.Uuid
+  enterprise_id       String?      @db.Uuid
+  created_at          DateTime?    @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime?    @default(now()) @db.Timestamptz(6)
+  cfdis               cfdis[]
+  enterprises         enterprises? @relation(fields: [enterprise_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  firms               firms?       @relation(fields: [firm_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model regimenes_fiscales {
+  clave       String @id @db.VarChar(10)
+  descripcion String
+}
+
+model tipos_comprobante {
+  clave       String @id @db.VarChar(5)
+  descripcion String
+}
+
+model tipos_factor {
+  clave       String @id @db.VarChar(10)
+  descripcion String
+}
+
+model tipos_relacion {
+  clave       String @id @db.VarChar(5)
+  descripcion String
+}
+
+model usos_cfdi {
+  clave       String @id @db.VarChar(10)
+  descripcion String
+}
