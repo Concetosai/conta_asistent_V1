@@ -14,8 +14,6 @@
     }
   ],
   "env": {
-    "DATABASE_URL": "@prisma_database_url",
-    "DIRECT_URL": "@prisma_direct_url",
     "PORT": "3000",
     "NODE_ENV": "production"
   }
