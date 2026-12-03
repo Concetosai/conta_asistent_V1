@@ -1,0 +1,20 @@
+                             Table "public.invoice_series"
+     Column      |           Type           | Collation | Nullable |      Default      
+-----------------+--------------------------+-----------+----------+-------------------
+ id              | uuid                     |           | not null | gen_random_uuid()
+ codigo          | character varying(25)    |           | not null | 
+ siguiente_folio | integer                  |           |          | 1
+ activo          | boolean                  |           |          | true
+ firm_id         | uuid                     |           |          | 
+ enterprise_id   | uuid                     |           |          | 
+ created_at      | timestamp with time zone |           |          | now()
+ updated_at      | timestamp with time zone |           |          | now()
+Indexes:
+    "invoice_series_pkey" PRIMARY KEY, btree (id)
+    "invoice_series_codigo_key" UNIQUE CONSTRAINT, btree (codigo)
+Foreign-key constraints:
+    "invoice_series_enterprise_id_fkey" FOREIGN KEY (enterprise_id) REFERENCES enterprises(id)
+    "invoice_series_firm_id_fkey" FOREIGN KEY (firm_id) REFERENCES firms(id)
+Referenced by:
+    TABLE "cfdis" CONSTRAINT "cfdis_serie_id_fkey" FOREIGN KEY (serie_id) REFERENCES invoice_series(id)
+

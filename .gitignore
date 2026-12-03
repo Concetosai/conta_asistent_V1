@@ -36,5 +36,15 @@ coverage/
 # Misc
 *.bak
 repomix-output.xml
+.fr-5746Y3/
+.claude/worktrees/
+
+# Python
+__pycache__/
+*.pyc
 
 /generated/prisma
+
+# Env backups
+.env.backup
+.env.*.backup
