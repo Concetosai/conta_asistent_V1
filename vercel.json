@@ -1,18 +1,22 @@
 {
-    "$schema": "https://openapi.vercel.sh/vercel.json",
-    "services": {
-        "app": {
-            "root": ".",
-            "entrypoint": "Dockerfile.vercel",
-            "runtime": "container"
-        }
-    },
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": {
-                "service": "app"
-            }
-        }
-    ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.ts"
+    }
+  ],
+  "env": {
+    "DATABASE_URL": "@prisma_database_url",
+    "DIRECT_URL": "@prisma_direct_url",
+    "PORT": "3000",
+    "NODE_ENV": "production"
+  }
 }

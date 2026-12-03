@@ -3,21 +3,20 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+        "build": "prisma generate",
+        "dev": "tsx src/index.ts",
+        "vercel-build": "prisma generate"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
         "@types/express": "^5.0.6",
         "@types/node": "^26.6.11",
+        "@vercel/node": "^4.0.0",
         "axios": "^1.11.0",
         "concurrently": "^9.0.1",
-        "laravel-vite-plugin": "^2.0.0",
         "prisma": "^6.19.3",
-        "tailwindcss": "^4.0.0",
         "tsx": "^4.23.15",
-        "typescript": "^7.0.2",
-        "vite": "^7.0.7"
+        "typescript": "^7.0.2"
     },
     "dependencies": {
         "@prisma/client": "^6.19.3",

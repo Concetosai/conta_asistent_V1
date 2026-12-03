@@ -1,9 +1,9 @@
 import express, { Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 
-const app = express();
-const prisma = new PrismaClient();
-const PORT = process.env.PORT || 3001;
+export const prisma = new PrismaClient();
+
+export const app = express();
 
 app.use(express.json());
 
@@ -21,12 +21,16 @@ app.get('/api/emisores', async (req: Request, res: Response) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log('✅ Servidor corriendo en http://localhost:' + PORT);
-});
+const PORT = process.env.PORT || 3001;
 
-process.on('SIGINT', async () => {
-  await prisma.$disconnect();
-  console.log('\n🔌 Conexión a la base de datos cerrada.');
-  process.exit(0);
-});
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log('✅ Servidor corriendo en http://localhost:' + PORT);
+  });
+
+  process.on('SIGINT', async () => {
+    await prisma.$disconnect();
+    console.log('\n🔌 Conexión a la base de datos cerrada.');
+    process.exit(0);
+  });
+}
