@@ -7,6 +7,10 @@ export const app = express();
 
 app.use(express.json());
 
+app.get('/', (req: Request, res: Response) => {
+  res.status(200).json({ status: 'ok', message: 'Conta Agent V2 API is running', version: '2.0.0' });
+});
+
 app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({ status: 'ok', message: 'Conta Agent V2 API is running' });
 });
